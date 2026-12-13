@@ -1,0 +1,45 @@
+{
+  "name": "Atlasbrain (Python 3.14)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.14",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "ms-python.vscode-python-envs",
+        "ms-toolsai.jupyter",
+        "charliermarsh.ruff",
+        "tamasfe.even-better-toml"
+      ],
+
+      "settings": {
+        // Use uv to manage the local .venv environment
+        "python-envs.defaultEnvManager": "ms-python.python:venv",
+        "python-envs.alwaysUseUv": true,
+        "python.terminal.activateEnvironment": true,
+
+        // Format and lint Python files with Ruff on save
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+          }
+        },
+
+        // Format and fix Jupyter Notebooks on save
+        "notebook.formatOnSave.enabled": true,
+        "notebook.codeActionsOnSave": {
+          "notebook.source.fixAll": "explicit",
+          "notebook.source.organizeImports": "explicit"
+        }
+      }
+    }
+  },
+
+  "remoteUser": "vscode"
+}
