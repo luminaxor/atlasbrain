@@ -9,10 +9,14 @@ fi
 
 export PATH="$HOME/.local/bin:$PATH"
 
-# Configure nbstripout globally for Git
+# Configure nbstripout locally for Git
 echo "[2/3] Setting up nbstripout..."
 uv tool install nbstripout
-nbstripout --install --global
+if [ -e ".git" ]; then
+  nbstripout --install
+else
+  echo "No .git found; skipping nbstripout --install."
+fi
 
 # Sync project dependencies
 if [ -f "pyproject.toml" ]; then
